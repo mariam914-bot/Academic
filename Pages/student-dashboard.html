@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | AcademicHub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>Academic<span>Hub</span></h2>
+
+            <nav>
+                <a href="#levels">My Courses</a>
+
+                <a href="#" class="active"
+                   onclick="showDashboard(); return false;">
+                    Dashboard
+                </a>
+
+                <a href="#">Academic Results</a>
+
+                <a href="#myProfile"
+                   onclick="showProfile(); return false;">
+                    My Profile
+                </a>
+            </nav>
+
+            <button class="logout" onclick="logoutStudent()">
+                Logout
+            </button>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Student Dashboard</h1>
+                    <p>Welcome back! Manage your academic journey.</p>
+                </div>
+
+                <div class="student-badge">
+                    Student Name: <span id="studentName"></span>
+                    <br>
+                    Student ID: <span id="studentId"></span>
+                </div>
+
+            </header>
+
+
+            <!-- Welcome Card -->
+            <section class="welcome-card" id="welcomeCard">
+
+                <h2>Welcome to Academic Registration System</h2>
+
+                <p>
+                    Manage your courses, materials and academic
+                    progress in one place.
+                </p>
+
+            </section>
+
+
+            <!-- Academic Levels -->
+            <section class="levels" id="levels">
+
+                <h2>Academic Levels</h2>
+
+                <p>
+                    Select your academic level to explore your courses.
+                </p>
+
+                <div class="level-grid">
+
+                    <div class="level-card">
+                        <h3>Level 1</h3>
+                        <p>First Year Courses</p>
+
+                        <button onclick="showlevel(1)">
+                            View Courses
+                        </button>
+                    </div>
+
+
+                    <div class="level-card">
+                        <h3>Level 2</h3>
+                        <p>Second Year Courses</p>
+
+                        <button onclick="showlevel(2)">
+                            View Courses
+                        </button>
+                    </div>
+
+
+                    <div class="level-card">
+                        <h3>Level 3</h3>
+                        <p>Third Year Courses</p>
+
+                        <button onclick="showlevel(3)">
+                            View Courses
+                        </button>
+                    </div>
+
+
+                    <div class="level-card">
+                        <h3>Level 4</h3>
+                        <p>Fourth Year Courses</p>
+
+                        <button onclick="showlevel(4)">
+                            View Courses
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Courses Section -->
+            <section class="courses-section"
+                     id="coursesSection" hidden>
+
+                <h2 id="levelTitle">Academic Courses</h2>
+
+                <p>Select a term to explore your courses.</p>
+
+                <div class="terms-container">
+
+                    <!-- Term 1 -->
+                    <div class="term-card">
+
+                        <h3>Term 1</h3>
+
+                        <div class="course-grid" id="allCourses"></div>
+
+                    </div>
+
+
+                    <!-- Term 2 -->
+                    <div class="term-card">
+
+                        <h3>Term 2</h3>
+
+                        <div id="term2Courses">
+                            <p>No courses added yet.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- My Profile Section -->
+            <section class="profile-section"
+                     id="myProfile" hidden>
+
+                <h2>My Account</h2>
+
+                <div class="profile-card">
+
+                    <h3>Student Information</h3>
+
+                    <p>
+                        Student Name:
+                        <span id="profileName"></span>
+                    </p>
+
+                    <p>
+                        Student ID:
+                        <span id="profileId"></span>
+                    </p>
+
+                    <p>
+                        Account Type: Student
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+
+        <button class="chatbot-toggle"
+                onclick="toggleChat()">
+            Chat with us
+        </button>
+
+        <div class="chatbot-box"
+             id="chatbotBox" hidden>
+
+            <div class="chatbot-header">
+
+                <h3>AcademicHub Assistant</h3>
+
+                <button onclick="toggleChat()">×</button>
+
+            </div>
+
+
+            <div class="chatbot-messages" id="chatMessages">
+
+                <p class="bot-message">
+                    Hello! Welcome to AcademicHub.
+                    How can I help you today?
+                </p>
+
+            </div>
+
+
+            <div class="chatbot-input">
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Type your message..."
+                >
+
+                <button onclick="sendMessage()">
+                    Send
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Student Dashboard JavaScript -->
+    <script>
+
+        // Display Student ID
+        document.getElementById("studentId").textContent =
+            sessionStorage.getItem("universityId") || "Guest";
+
+
+        // Display Student Name
+        document.getElementById("studentName").textContent =
+            sessionStorage.getItem("studentName") || "Guest";
+
+
+        // Student Courses
+        const courses = [
+            "Computer Networks",
+            "Artificial Intelligence (AI)",
+            "Selected Topics in Computer Science",
+            "Algorithms Design and Analysis",
+            "Societal Issues",
+            "Introduction to History and Civilization"
+        ];
+
+
+        // Show Academic Level
+        function showlevel(level) {
+
+            const section =
+                document.getElementById("coursesSection");
+
+            const allCourses =
+                document.getElementById("allCourses");
+
+            const levelTitle =
+                document.getElementById("levelTitle");
+
+            levelTitle.textContent =
+                "Level " + level + " Courses";
+
+            section.hidden = false;
+
+            allCourses.innerHTML = "";
+
+            // Level 3 Courses
+            if (level === 3) {
+
+                allCourses.innerHTML = courses.map(
+                    (course, index) => `
+
+                    <div class="course-card">
+
+                        <span>0${index + 1}</span>
+
+                        <h3>${course}</h3>
+
+                        <p>Level 3 - Term 1</p>
+
+                        <button
+                            class="material-btn"
+                            onclick="
+                                this.nextElementSibling.hidden =
+                                !this.nextElementSibling.hidden
+                            "
+                        >
+                            View Materials
+                        </button>
+
+                        <div class="material-content" hidden>
+
+                            <p>No materials uploaded yet.</p>
+
+                        </div>
+
+                    </div>
+
+                    `
+                ).join("");
+
+            }
+
+            else {
+
+                allCourses.innerHTML =
+                    "<p>Courses will be added soon.</p>";
+
+            }
+
+            section.scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // Logout
+        function logoutStudent() {
+
+            sessionStorage.clear();
+
+            window.location.href = "../index.html";
+
+        }
+
+
+        // Show Student Profile
+        function showProfile() {
+
+            document.getElementById("levels").hidden = true;
+
+            document.getElementById("coursesSection").hidden = true;
+
+            document.getElementById("myProfile").hidden = false;
+
+            document.getElementById("welcomeCard").hidden = true;
+
+            document.getElementById("profileName").textContent =
+                sessionStorage.getItem("studentName") || "Guest";
+
+            document.getElementById("profileId").textContent =
+                sessionStorage.getItem("universityId") || "Guest";
+
+        }
+
+
+        // Show Dashboard
+        function showDashboard() {
+
+            document.getElementById("levels").hidden = false;
+
+            document.getElementById("coursesSection").hidden = true;
+
+            document.getElementById("myProfile").hidden = true;
+
+            document.getElementById("welcomeCard").hidden = false;
+
+        }
+
+
+        // Open and Close Chatbot
+        function toggleChat() {
+
+            const chat =
+                document.getElementById("chatbotBox");
+
+            chat.hidden = !chat.hidden;
+
+        }
+
+
+        // Send Chatbot Message
+        function sendMessage() {
+
+            const input =
+                document.getElementById("chatInput");
+
+            const messages =
+                document.getElementById("chatMessages");
+
+            const message = input.value.trim();
+
+            if (message === "") {
+                return;
+            }
+
+
+            // User Message
+            const userMessage =
+                document.createElement("p");
+
+            userMessage.className = "user-message";
+
+            userMessage.textContent = message;
+
+            messages.appendChild(userMessage);
+
+
+            // Prepare Response
+            const question = message.toLowerCase();
+
+            let reply = "";
+
+
+            if (
+                question.includes("hello") ||
+                question.includes("hi") ||
+                question.includes("hey")
+            ) {
+
+                reply =
+                    "Hello! Welcome to AcademicHub. How can I help you today?";
+
+            }
+
+            else if (
+                question.includes("who are you") ||
+                question.includes("what are you") ||
+                question.includes("your name")
+            ) {
+
+                reply =
+                    "I am AcademicHub Assistant. I can help you with your courses and study materials.";
+
+            }
+
+            else if (
+                question.includes("university") ||
+                question.includes("epnu")
+            ) {
+
+                reply =
+                    "Welcome to East Port Said National University (EPNU)!";
+
+            }
+
+            else if (
+                question.includes("network")
+            ) {
+
+                reply =
+                    "Computer Networks is one of the Level 3 courses.";
+
+            }
+
+            else if (
+                question.includes("artificial intelligence") ||
+                /\bai\b/.test(question)
+            ) {
+
+                reply =
+                    "Artificial Intelligence is one of the Level 3 courses.";
+
+            }
+
+            else if (
+                question.includes("algorithm")
+            ) {
+
+                reply =
+                    "Algorithms Design and Analysis is one of the Level 3 courses.";
+
+            }
+
+            else if (
+                question.includes("course") ||
+                question.includes("subject")
+            ) {
+
+                reply =
+                    "You can explore your courses from the Academic Levels section.";
+
+            }
+
+            else if (
+                question.includes("material") ||
+                question.includes("lecture") ||
+                question.includes("file") ||
+                question.includes("pdf")
+            ) {
+
+                reply =
+                    "Open your course and click View Materials to check available files.";
+
+            }
+
+            else if (
+                question.includes("term") ||
+                question.includes("semester")
+            ) {
+
+                reply =
+                    "Your courses are organized into Term 1 and Term 2.";
+
+            }
+
+            else if (
+                question.includes("level") ||
+                question.includes("year")
+            ) {
+
+                reply =
+                    "AcademicHub contains four academic levels.";
+
+            }
+
+            else if (
+                question.includes("profile") ||
+                question.includes("account")
+            ) {
+
+                reply =
+                    "You can open My Profile from the sidebar.";
+
+            }
+
+            else if (
+                question.includes("result") ||
+                question.includes("grade") ||
+                question.includes("gpa")
+            ) {
+
+                reply =
+                    "You can use the Academic Results section from the sidebar.";
+
+            }
+
+            else if (
+                question.includes("thank")
+            ) {
+
+                reply =
+                    "You're welcome! Happy to help you.";
+
+            }
+
+            else if (
+                question.includes("bye") ||
+                question.includes("goodbye")
+            ) {
+
+                reply =
+                    "Goodbye! Have a great day!";
+
+            }
+
+            else if (
+                question.includes("help") ||
+                question.includes("what can you do")
+            ) {
+
+                reply =
+                    "I can help you with courses, academic levels, terms, materials, your profile, and results.";
+
+            }
+
+            else {
+
+                reply =
+                    "I'm here to help with AcademicHub! Ask me about courses, Computer Networks, Artificial Intelligence, materials, or academic levels.";
+
+            }
+
+
+            // Bot Response
+            const botMessage =
+                document.createElement("p");
+
+            botMessage.className = "bot-message";
+
+            botMessage.textContent = reply;
+
+            messages.appendChild(botMessage);
+
+
+            // Clear Input
+            input.value = "";
+
+            // Scroll to latest message
+            messages.scrollTop = messages.scrollHeight;
+
+        }
+
+
+        // Enter Key to Send
+        document.getElementById("chatInput")
+            .addEventListener("keydown", function(event) {
+
+                if (event.key === "Enter") {
+
+                    sendMessage();
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Registration | EPNU</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/login.js" defer></script>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="welcome-section">
+            <div class="university-brand">
+                <span class="brand-icon">EP</span>
+                <div>
+                    <h3>East Port Said</h3>
+                    <p>National University</p>
+                </div>
+            </div>
+
+            <div class="welcome-content">
+                <span class="welcome-tag">ACADEMIC PORTAL</span>
+                <h1>Welcome Back!</h1>
+                <p>
+                    Access your academic account and manage
+                    your educational journey.
+                </p>
+            </div>
+
+            <div class="features">
+                <div>
+                    <strong>01</strong>
+                    <span>Register Your Courses</span>
+                </div>
+                <div>
+                    <strong>02</strong>
+                    <span>Track Academic Progress</span>
+                </div>
+                <div>
+                    <strong>03</strong>
+                    <span>View Academic History</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+
+            <div class="university-logo">
+                <!-- <img src="img/logoo.png.jpeg" alt="East port Said National University Logo"> -->
+                <span>EPNU</span>
+            </div>
+
+            <div class="form-heading">
+                <h2>East Port Said National University</h2>
+                <p>Academic Registration System</p>
+            </div>
+
+            <form id="loginForm">
+
+                <h3>Sign in to continue</h3>
+
+                <div class="input-group">
+                    <label for="universityId">University ID</label>
+                    <input
+                        type="text"
+                        id="universityId"
+                        placeholder="Enter your University ID"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <div class="account-selection">
+                    <label>Select Account Type</label>
+
+                    <div class="role-options">
+
+                        <label class="role-card active">
+                            <input
+                                type="radio"
+                                name="role"
+                                value="student"
+                                checked
+                            >
+                            <strong>Student</strong>
+                            <span>Student Account</span>
+                        </label>
+
+                        <label class="role-card">
+                            <input
+                                type="radio"
+                                name="role"
+                                value="ta"
+                            >
+                            <strong>TA</strong>
+                            <span>Teaching Assistant</span>
+                        </label>
+
+                    </div>
+                </div>
+
+                <div id="loginMessage" role="alert"></div>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="support-text">
+                Need Help? Contact Support
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
