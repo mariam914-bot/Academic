@@ -191,6 +191,32 @@
                     <p>
                         Account Type: Student
                     </p>
+                    <button onclick="showEditProfile()">
+                    Edit Profile
+                    </button>
+                    <div id="editProfileForm" hidden>
+
+    <h3>Edit My Account</h3>
+
+    <label>Student Name:</label>
+    <input type="text" id="editStudentName">
+
+    <br><br>
+
+    <label>Profile Picture:</label>
+    <input type="file" id="profileImage" accept="image/*">
+
+    <br><br>
+
+    <button onclick="saveProfile()">
+        Save Changes
+    </button>
+
+    <button onclick="cancelEditProfile()">
+        Cancel
+    </button>
+
+</div>
 
                 </div>
 
@@ -623,7 +649,33 @@
                 }
 
             });
+            function showEditProfile() {
+    document.getElementById("editProfileForm").hidden = false;
 
+    document.getElementById("editStudentName").value =
+        sessionStorage.getItem("studentName") || "";
+}
+
+function saveProfile() {
+    const newName = document.getElementById("editStudentName").value.trim();
+
+    if (newName === "") {
+        alert("Please enter your name.");
+        return;
+    }
+
+    sessionStorage.setItem("studentName", newName);
+
+    document.getElementById("profileName").textContent = newName;
+
+    document.getElementById("editProfileForm").hidden = true;
+
+    alert("Profile updated successfully!");
+}
+
+function cancelEditProfile() {
+    document.getElementById("editProfileForm").hidden = true;
+}
     </script>
 
 </body>
